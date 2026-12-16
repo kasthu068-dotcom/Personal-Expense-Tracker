@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Expense Tracker | ARZIN AI</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- Sidebar navigation -->
+  <nav class="sidebar" aria-label="Main navigation">
+    <div class="brand"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="3" fill="#1f4d3f"/><rect x="13" y="2" width="9" height="9" rx="4.5" fill="#b9f27c"/><rect x="2" y="13" width="9" height="9" rx="4.5" fill="#b9f27c"/><rect x="13" y="13" width="9" height="9" rx="3" fill="#1f4d3f"/></svg><span>Expense Tracker</span></div>
+    <ul class="menu">
+      <li><a class="active" href="#dashboard">Dashboard</a></li>
+      <li><a href="#add">Add expense</a></li>
+      <li><a href="#expenses">Expenses</a></li>
+      <li><a href="#categories">Categories</a></li>
+    </ul>
+    <aside class="promo">
+      <p><strong>ARZIN AI</strong><br>Empowering Intelligence</p>
+      <button type="button" id="exportBtn" class="btn lime">Export CSV</button>
+    </aside>
+  </nav>
+
+  <div class="content">
+    <header class="topbar" id="dashboard">
+      <h1>Dashboard</h1>
+      <div class="user"><span>R. Kasthuri</span><span class="avatar" aria-hidden="true">RK</span></div>
+    </header>
+
+    <main>
+      <!-- Summary cards -->
+      <section class="cards" aria-label="Summary">
+        <article class="card">
+          <h2>Monthly budget</h2>
+          <p class="big" id="cardBudget">₹0</p>
+          <form id="budgetForm" class="inline-form" novalidate>
+            <label class="sr" for="budgetInput">Monthly budget in rupees</label>
+            <input id="budgetInput" type="number" min="1" step="any" placeholder="Set budget">
+            <button class="btn" type="submit">Set</button>
+          </form>
+          <p class="error" id="budgetError" role="alert"></p>
+        </article>
+        <article class="card">
+          <h2>Spent</h2>
+          <p class="big" id="cardSpent">₹0</p>
+          <p class="muted" id="cardCount">0 expenses</p>
+        </article>
+        <article class="card" id="remainingCard">
+          <h2>Remaining</h2>
+          <p class="big" id="cardRemaining">₹0</p>
+          <p class="muted" id="cardPct">0% used</p>
+        </article>
+      </section>
+
+      <div class="grid">
+        <!-- Expense form -->
+        <section class="card area-form" id="add">
+          <h2>Add expense</h2>
+          <form id="expenseForm" novalidate>
+            <div class="field"><label for="title">Title</label><input id="title" type="text" placeholder="e.g. Groceries"><span class="error" id="titleError"></span></div>
+            <div class="row2">
+              <div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" step="any" placeholder="0.00"><span class="error" id="amountError"></span></div>
+              <div class="field"><label for="category">Category</label><select id="category"></select><span class="error" id="categoryError"></span></div>
+            </div>
+            <div class="field"><label for="date">Date</label><input id="date" type="date"><span class="error" id="dateError"></span></div>
+            <div class="field"><label for="note">Note (optional)</label><input id="note" type="text" placeholder="Add a short note"></div>
+            <button class="btn" type="submit">Add expense</button>
+          </form>
+        </section>
+
+        <!-- Budget health -->
+        <section class="card area-health" aria-label="Budget status">
+          <h2>Budget status</h2>
+          <p class="status" id="healthText">Set a monthly budget to start tracking.</p>
+          <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><div class="meter-fill" id="healthBar"></div></div>
+          <ul class="legend">
+            <li><i class="dot ok"></i>Under 80%: healthy</li>
+            <li><i class="dot warn"></i>80% to 99%: warning</li>
+            <li><i class="dot bad"></i>100% or more: exceeded</li>
+          </ul>
+        </section>
+
+        <!-- Expense list -->
+        <section class="card area-list" id="expenses">
+          <div class="card-head">
+            <h2>Expenses</h2>
+            <div class="filter"><label for="filter">Category</label><select id="filter"></select></div>
+          </div>
+          <p class="muted" id="listTotal"></p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Title</th><th>Category</th><th>Date</th><th class="num">Amount</th><th><span class="sr">Actions</span></th></tr></thead>
+              <tbody id="expenseBody"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="emptyMsg" hidden>No expenses here yet. Add one using the form.</p>
+        </section>
+
+        <!-- Category summary -->
+        <section class="card area-cats" id="categories">
+          <h2>Category summary</h2>
+          <ul class="cat-list" id="catList"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">ARZIN AI | Empowering Intelligence. Built with HTML, CSS and vanilla JavaScript.</footer>
+  </div>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
